@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIMS — Patient Information Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== ROLE SELECTION SCREEN ========== -->
+  <div id="screen-role" class="fullscreen-screen">
+    <div class="role-bg-pattern"></div>
+    <div class="role-content">
+      <div class="pims-brand">
+        <div class="brand-emblem">
+          <span class="brand-cross">✚</span>
+          <span class="brand-icon">🏥</span>
+        </div>
+        <h1 class="brand-name">PIMS</h1>
+        <p class="brand-full">Patient Information Management System</p>
+        <div class="brand-rule"></div>
+      </div>
+
+      <p class="role-prompt">Select your role to continue</p>
+
+      <div class="role-cards-row">
+        <button class="role-card" id="btn-role-doctor">
+          <div class="role-card-glow"></div>
+          <span class="role-emoji">👨‍⚕️</span>
+          <h2>Doctor</h2>
+          <p>Full EHR access, patient management, appointments &amp; analytics</p>
+          <div class="role-features">
+            <span>📊 Dashboard</span>
+            <span>👥 Patients</span>
+            <span>📋 Records</span>
+            <span>📅 Schedule</span>
+          </div>
+          <div class="role-enter">Enter as Doctor →</div>
+        </button>
+
+        <button class="role-card role-card-patient" id="btn-role-patient">
+          <div class="role-card-glow"></div>
+          <span class="role-emoji">🧑‍🦽</span>
+          <h2>Patient</h2>
+          <p>Register, view your health records &amp; book appointments securely</p>
+          <div class="role-features">
+            <span>💊 My Health</span>
+            <span>📅 Appointments</span>
+            <span>🔐 Secure</span>
+            <span>📝 History</span>
+          </div>
+          <div class="role-enter">Enter as Patient →</div>
+        </button>
+      </div>
+
+      <div class="demo-credentials-box" id="demo-box">
+        <button class="demo-toggle" id="demo-toggle">🔑 Demo Credentials</button>
+        <div class="demo-creds hidden" id="demo-creds"></div>
+      </div>
+
+      <p class="pims-footer-tag">PIMS v1.0 &nbsp;•&nbsp; Secure &nbsp;•&nbsp; HIPAA-Compliant Interface</p>
+    </div>
+  </div>
+
+  <!-- ========== DOCTOR AUTH SCREEN ========== -->
+  <div id="screen-doctor-auth" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-card-top">
+        <button class="auth-back-btn" id="dr-back-btn">← Back</button>
+        <div class="auth-icon-wrap">👨‍⚕️</div>
+        <h2>Doctor Portal</h2>
+        <p>Access your medical dashboard and patient records</p>
+      </div>
+
+      <div class="auth-tab-bar">
+        <button class="auth-tab-btn active" data-auth-target="dr-login-panel">Login</button>
+        <button class="auth-tab-btn" data-auth-target="dr-reg-panel">Register</button>
+      </div>
+
+      <!-- Doctor Login -->
+      <div class="auth-panel active" id="dr-login-panel">
+        <div class="form-group">
+          <label class="form-label">Doctor ID</label>
+          <input type="text" id="inp-dr-login-id" class="form-ctrl" placeholder="DR-XXXXXX" autocomplete="off">
+          <span class="ferr" id="ferr-dr-login"></span>
+        </div>
+        <button class="btn-primary btn-full" id="btn-dr-login">Login to Dashboard →</button>
+        <p class="auth-hint">No ID yet? Switch to Register tab above.</p>
+        <div class="demo-hint" id="dr-demo-hint"></div>
+      </div>
+
+      <!-- Doctor Register -->
+      <div class="auth-panel" id="dr-reg-panel">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="dr-reg-name" class="form-ctrl" placeholder="Dr. John Smith">
+            <span class="ferr" id="ferr-dr-name"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Degree *</label>
+            <input type="text" id="dr-reg-degree" class="form-ctrl" placeholder="MBBS, MD">
+            <span class="ferr" id="ferr-dr-degree"></span>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Specialization *</label>
+            <select id="dr-reg-services" class="form-ctrl">
+              <option value="">Select specialization</option>
+              <option>General Practitioner</option>
+              <option>Surgeon</option>
+              <option>Cardiologist</option>
+              <option>Pediatrician</option>
+              <option>Orthopedic Surgeon</option>
+              <option>Emergency Medicine Specialist</option>
+              <option>Neurologist</option>
+              <option>Dermatologist</option>
+              <option>Psychiatrist</option>
+              <option>Radiologist</option>
+            </select>
+            <span class="ferr" id="ferr-dr-services"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Experience (Years) *</label>
+            <input type="number" id="dr-reg-exp" class="form-ctrl" placeholder="5" min="0" max="60">
+            <span class="ferr" id="ferr-dr-exp"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department *</label>
+          <select id="dr-reg-dept" class="form-ctrl">
+            <option value="">Select department</option>
+            <option>OPD</option>
+            <option>Emergency</option>
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Pediatrics</option>
+            <option>Orthopedics</option>
+          </select>
+          <span class="ferr" id="ferr-dr-dept"></span>
+        </div>
+        <button class="btn-primary btn-full" id="btn-dr-register">Register as Doctor →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PATIENT AUTH SCREEN ========== -->
+  <div id="screen-patient-auth" class="auth-screen hidden">
+    <div class="auth-card auth-card-wide">
+      <div class="auth-card-top">
+        <button class="auth-back-btn" id="pt-back-btn">← Back</button>
+        <div class="auth-icon-wrap">🧑‍🦽</div>
+        <h2>Patient Portal</h2>
+        <p>Access your health records or register as a new patient</p>
+      </div>
+
+      <div class="auth-tab-bar">
+        <button class="auth-tab-btn active" data-auth-target="pt-login-panel">Login by ID</button>
+        <button class="auth-tab-btn" data-auth-target="pt-reg-panel">New Registration</button>
+      </div>
+
+      <!-- Patient Login -->
+      <div class="auth-panel active" id="pt-login-panel">
+        <div class="form-group">
+          <label class="form-label">Your Patient ID</label>
+          <input type="text" id="inp-pt-login-id" class="form-ctrl" placeholder="PIMS-XXXXXX" autocomplete="off">
+          <span class="ferr" id="ferr-pt-login"></span>
+        </div>
+        <button class="btn-primary btn-full" id="btn-pt-login">Access My Records →</button>
+        <p class="auth-hint">New patient? Switch to New Registration tab above.</p>
+        <div class="demo-hint" id="pt-demo-hint"></div>
+      </div>
+
+      <!-- Patient Register (form injected by JS) -->
+      <div class="auth-panel" id="pt-reg-panel">
+        <div id="pt-auth-reg-form"></div>
+        <button class="btn-primary btn-full" id="btn-pt-register" style="margin-top:1rem">Register &amp; Get My Patient ID →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN APP SHELL ========== -->
+  <div id="app-shell" class="hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-logo-area">
+        <div class="s-logo">
+          <span class="s-logo-cross">✚</span>
+          <span class="s-logo-text">PIMS</span>
+        </div>
+        <button class="sidebar-close-btn" id="btn-sidebar-close">✕</button>
+      </div>
+
+      <div class="sidebar-user-card" id="sidebar-user-card">
+        <div class="su-avatar" id="su-avatar">👤</div>
+        <div class="su-info">
+          <div class="su-name" id="su-name">User Name</div>
+          <div class="su-id" id="su-id">ID-000000</div>
+          <div class="su-role-badge" id="su-role-badge">Role</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Rendered by JS based on role -->
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn-logout" id="btn-logout">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrap" id="main-wrap">
+
+      <!-- TOP BAR -->
+      <header class="topbar" id="topbar">
+        <button class="topbar-hamburger" id="btn-hamburger">☰</button>
+        <h3 class="topbar-page-title" id="topbar-page-title">Dashboard</h3>
+        <div class="topbar-right">
+          <div class="saved-badge hidden" id="saved-badge">✓ Saved</div>
+          <div class="topbar-clock" id="topbar-clock"></div>
+          <div class="topbar-user-chip" id="topbar-user-chip">
+            <span class="tuc-avatar" id="tuc-avatar">👤</span>
+            <span class="tuc-name" id="tuc-name">User</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGES CONTAINER -->
+      <main class="pages-container" id="pages-container">
+
+        <!-- ===== DASHBOARD PAGE ===== -->
+        <section class="page" id="page-dashboard" data-title="Dashboard">
+          <div class="page-hdr">
+            <div class="page-hdr-left">
+              <h2>Dashboard</h2>
+              <p class="page-sub" id="dash-greeting">Good morning, Doctor</p>
+            </div>
+            <div class="page-hdr-right">
+              <button class="btn-icon-outline" onclick="Dashboard.refresh()">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="stats-grid" id="stats-grid"><!-- JS rendered --></div>
+          <div class="dash-two-col">
+            <div class="dash-panel">
+              <div class="dash-panel-hdr">
+                <h3>📋 Recent Activity</h3>
+              </div>
+              <div class="activity-feed" id="activity-feed"><!-- JS rendered --></div>
+            </div>
+            <div class="dash-panel">
+              <div class="dash-panel-hdr">
+                <h3>📅 Today's Schedule</h3>
+              </div>
+              <div class="today-schedule-list" id="today-schedule"><!-- JS rendered --></div>
+            </div>
+          </div>
+          <div class="dash-full-row">
+            <div class="dash-panel">
+              <div class="dash-panel-hdr">
+                <h3>🚨 Critical Cases</h3>
+                <span class="panel-badge-count" id="critical-count">0</span>
+              </div>
+              <div id="critical-cases"><!-- JS rendered --></div>
+            </div>
+          </div>
+          <div class="dash-full-row">
+            <div class="dash-panel">
+              <div class="dash-panel-hdr">
+                <h3>🏥 Department Overview</h3>
+              </div>
+              <div id="dept-overview"><!-- JS rendered --></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PATIENTS PAGE (Doctor) ===== -->
+        <section class="page hidden" id="page-patients" data-title="Patients">
+          <div class="page-hdr">
+            <div class="page-hdr-left">
+              <h2>Patient Records</h2>
+              <p class="page-sub">Manage and access all patient information</p>
+            </div>
+            <div class="page-hdr-right">
+              <div class="search-box">
+                <span class="search-ico">🔍</span>
+                <input type="text" id="pts-search" class="search-input" placeholder="Search name or Patient ID...">
+              </div>
+              <button class="btn-primary" id="btn-new-patient">+ New Patient</button>
+            </div>
+          </div>
+          <div class="dept-filter-bar" id="dept-filter-bar"><!-- JS rendered --></div>
+          <div class="patients-summary-bar" id="pts-summary"></div>
+          <div class="patients-grid" id="patients-grid"><!-- JS rendered --></div>
+        </section>
+
+        <!-- ===== EHR / RECORDS PAGE (Doctor) ===== -->
+        <section class="page hidden" id="page-records" data-title="Patient EHR">
+          <div class="page-hdr">
+            <div class="page-hdr-left page-hdr-with-back">
+              <button class="btn-back-pg" id="btn-ehr-back">← Patients</button>
+              <div>
+                <h2 id="ehr-pt-name">Patient Name</h2>
+                <span class="pt-id-chip" id="ehr-pt-id">PIMS-000000</span>
+                <span class="dept-chip" id="ehr-pt-dept">Department</span>
+              </div>
+            </div>
+            <div class="page-hdr-right">
+              <button class="btn-outline-warning" id="btn-edit-patient">✏️ Edit Details</button>
+              <button class="btn-danger-outline" id="btn-delete-patient">🗑️ Delete</button>
+            </div>
+          </div>
+
+          <div class="ehr-tab-bar" id="ehr-tab-bar">
+            <button class="ehr-tab active" data-ehr-panel="ehr-overview">📋 Overview</button>
+            <button class="ehr-tab" data-ehr-panel="ehr-history">📂 Medical History</button>
+            <button class="ehr-tab" data-ehr-panel="ehr-appointments">📅 Appointments</button>
+          </div>
+
+          <div class="ehr-panels">
+            <div class="ehr-panel active" id="ehr-overview"><!-- JS rendered --></div>
+            <div class="ehr-panel" id="ehr-history"><!-- JS rendered --></div>
+            <div class="ehr-panel" id="ehr-appointments"><!-- JS rendered --></div>
+          </div>
+        </section>
+
+        <!-- ===== APPOINTMENTS PAGE ===== -->
+        <section class="page hidden" id="page-appointments" data-title="Appointments">
+          <div class="page-hdr">
+            <div class="page-hdr-left">
+              <h2>Appointments</h2>
+              <p class="page-sub">Schedule &amp; manage appointments</p>
+            </div>
+            <div class="page-hdr-right">
+              <button class="btn-primary" id="btn-book-appt">📅 Book Appointment</button>
+            </div>
+          </div>
+
+          <div class="appt-layout">
+            <!-- Calendar -->
+            <div class="cal-section">
+              <div class="cal-nav-bar">
+                <button class="cal-nav-arrow" id="btn-cal-prev">‹</button>
+                <h3 class="cal-month-title" id="cal-month-title">March 2026</h3>
+                <button class="cal-nav-arrow" id="btn-cal-next">›</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span>
+                <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"><!-- JS rendered --></div>
+              <div class="cal-legend">
+                <span class="cal-leg-item"><span class="cal-dot-green"></span> Available</span>
+                <span class="cal-leg-item"><span class="cal-dot-blue"></span> Appointments</span>
+                <span class="cal-leg-item"><span class="cal-dot-orange"></span> Many Booked</span>
+              </div>
+            </div>
+
+            <!-- Day Panel -->
+            <div class="day-panel" id="day-panel">
+              <div class="day-panel-placeholder" id="day-placeholder">
+                <span class="dp-icon">📅</span>
+                <p>Click a date to view appointments &amp; available slots</p>
+              </div>
+              <div class="day-panel-content hidden" id="day-content">
+                <div class="day-panel-hdr">
+                  <h3 id="day-panel-date">March 19, 2026</h3>
+                </div>
+                <h4 style="margin:0 0 0.5rem;color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em">Scheduled</h4>
+                <div id="day-appointments"><!-- JS rendered --></div>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--text-secondary);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em">Available Slots</h4>
+                <div class="available-slots" id="available-slots"><!-- JS rendered --></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Appointments List -->
+          <div class="dash-panel" style="margin-top:1.5rem">
+            <div class="dash-panel-hdr">
+              <h3>📋 All Appointments</h3>
+              <div class="appt-filters">
+                <select id="appt-status-filter" class="form-ctrl" style="width:auto;padding:0.35rem 0.75rem">
+                  <option value="">All Status</option>
+                  <option>Scheduled</option>
+                  <option>Completed</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div id="all-appts-list"><!-- JS rendered --></div>
+          </div>
+        </section>
+
+        <!-- ===== MY HEALTH PAGE (Patient) ===== -->
+        <section class="page hidden" id="page-my-health" data-title="My Health">
+          <div class="page-hdr">
+            <div class="page-hdr-left">
+              <h2>My Health Records</h2>
+              <p class="page-sub" id="my-health-sub">Your personal health information</p>
+            </div>
+            <div class="page-hdr-right">
+              <button class="btn-primary" id="btn-add-health">+ Add Health Entry</button>
+            </div>
+          </div>
+          <div class="patient-info-banner" id="pt-info-banner"><!-- JS rendered --></div>
+          <div class="my-health-entries" id="my-health-entries"><!-- JS rendered --></div>
+        </section>
+
+        <!-- ===== REGISTER PATIENT PAGE ===== -->
+        <section class="page hidden" id="page-register" data-title="Register Patient">
+          <div class="page-hdr">
+            <div class="page-hdr-left page-hdr-with-back">
+              <button class="btn-back-pg" id="btn-reg-back">← Back</button>
+              <h2>Register New Patient</h2>
+            </div>
+          </div>
+          <div class="register-card">
+            <div id="reg-form-container"><!-- JS rendered --></div>
+            <button class="btn-primary btn-full" id="btn-submit-reg" style="margin-top:1.5rem">
+              ✓ Register Patient &amp; Generate ID
+            </button>
+          </div>
+        </section>
+
+        <!-- ===== PROFILE PAGE ===== -->
+        <section class="page hidden" id="page-profile" data-title="My Profile">
+          <div class="page-hdr">
+            <h2>My Profile</h2>
+          </div>
+          <div id="profile-content"><!-- JS rendered --></div>
+        </section>
+
+      </main><!-- /pages-container -->
+    </div><!-- /main-wrap -->
+  </div><!-- /app-shell -->
+
+  <!-- ========== MODAL ========== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-x-btn" id="modal-x-btn">✕</button>
+      <div id="modal-body"><!-- Dynamic content --></div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========== MOBILE SIDEBAR OVERLAY ========== -->
+  <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
